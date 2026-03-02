@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta
+      name="description"
+      content="Teza - Order delicious food online. Burgers, pizza, sushi and more delivered to your door."
+    />
+    <title>Teza — Food Delivery</title>
+    <link rel="stylesheet" href="styles.css?v=3" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <!-- ==============================
+         SPLASH SCREEN
+         ============================== -->
+      <section id="page-splash" class="page active">
+        <div class="splash-logo">Teza</div>
+      </section>
+
+      <!-- ==============================
+         SIGN IN PAGE
+         ============================== -->
+      <section id="page-signin" class="page">
+
+        <div class="auth-page">
+          <h1 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 16px">
+            Profile
+          </h1>
+          <div class="auth-header">
+            <div class="avatar-placeholder">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+            <div class="auth-buttons-row">
+              <button class="btn-register" onclick="navigateTo('signup')">
+                Register / Sign up
+              </button>
+              <button class="btn-login-outline" id="btn-login-active">
+                Log in
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-logo">Teza</div>
+
+          <div class="form-group">
+            <label>Phone number</label>
+            <div class="input-with-icon">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <input type="tel" placeholder="+380" id="signin-phone" />
+            </div>
+          </div>
+
+          <button class="btn-auth-submit" onclick="handleLogin()">Login</button>
+
+          <div class="auth-divider"><span>Or continue with</span></div>
+
+          <div class="social-login-modern">
+            <button class="social-btn social-btn-google" title="Sign in with Google">
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+              </svg>
+              <span>Google</span>
+            </button>
+            <button class="social-btn social-btn-facebook" title="Sign in with Facebook">
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" fill="#fff"/>
+              </svg>
+              <span>Facebook</span>
+            </button>
+          </div>
+
+          <div class="auth-footer-modern">
+            <h4>Contact Us</h4>
+            <div class="contact-cards">
+              <div class="contact-card">
+                <div class="contact-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div class="contact-card-info">
+                  <span class="contact-card-label">Phone</span>
+                  <span class="contact-card-value">+000-000-000</span>
+                </div>
+              </div>
+              <div class="contact-card">
+                <div class="contact-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div class="contact-card-info">
+                  <span class="contact-card-label">Location</span>
+                  <span class="contact-card-value">New York, USA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================
+         OTP VERIFICATION PAGE
+         ============================== -->
+      <section id="page-otp" class="page">
+        <div class="auth-page">
+          <h1 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 16px">
+            Verify OTP
+          </h1>
+
+          <div class="auth-logo">Teza</div>
+
+          <p style="color: var(--text-secondary); font-size: 0.9rem; text-align: center; margin-bottom: 24px;">
+            Enter the 6-digit code sent to your phone number.
+            <br><strong id="otp-phone-display"></strong>
+          </p>
+
+          <div class="form-group">
+            <label>OTP Code</label>
+            <div class="input-with-icon">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input type="text" placeholder="Enter 6-digit code" id="otp-input" maxlength="6" inputmode="numeric" />
+            </div>
+          </div>
+
+          <button class="btn-auth-submit" onclick="handleVerifyOTP()">Verify & Login</button>
+
+          <p style="color: var(--text-secondary); font-size: 0.85rem; text-align: center; margin-top: 16px;">
+            Didn't receive the code?
+            <a href="#" onclick="handleResendOTP(); return false;" style="color: var(--primary); font-weight: 600; text-decoration: none;">Resend OTP</a>
+          </p>
+
+          <p style="color: var(--text-muted); font-size: 0.8rem; text-align: center; margin-top: 8px;">
+            💡 Check your server terminal for the OTP code
+          </p>
+        </div>
+      </section>
+
+      <!-- ==============================
+         SIGN UP PAGE
+         ============================== -->
+      <section id="page-signup" class="page">
+
+        <div class="auth-page">
+          <h1 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 16px">
+            Profile
+          </h1>
+          <div class="auth-header">
+            <div class="avatar-placeholder">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+            <div class="auth-buttons-row">
+              <button class="btn-register" id="btn-register-active">
+                Register / Sign up
+              </button>
+              <button class="btn-login-outline" onclick="navigateTo('signin')">
+                Log in
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-logo">Teza</div>
+
+          <div class="form-group">
+            <label>Enter your name</label>
+            <input type="text" placeholder="Your name" id="signup-name" />
+          </div>
+
+          <div class="form-group">
+            <label>Phone number</label>
+            <div class="input-with-icon">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <input type="tel" placeholder="+380" id="signup-phone" />
+            </div>
+          </div>
+
+          <button class="btn-auth-submit" onclick="handleRegister()">
+            Register / Sign up
+          </button>
+
+          <div class="auth-divider"><span>Or continue with</span></div>
+
+          <div class="social-login-modern">
+            <button class="social-btn social-btn-google" title="Sign up with Google">
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+              </svg>
+              <span>Google</span>
+            </button>
+            <button class="social-btn social-btn-facebook" title="Sign up with Facebook">
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" fill="#fff"/>
+              </svg>
+              <span>Facebook</span>
+            </button>
+          </div>
+
+          <div class="auth-footer-modern">
+            <h4>Contact Us</h4>
+            <div class="contact-cards">
+              <div class="contact-card">
+                <div class="contact-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div class="contact-card-info">
+                  <span class="contact-card-label">Phone</span>
+                  <span class="contact-card-value">+000-000-000</span>
+                </div>
+              </div>
+              <div class="contact-card">
+                <div class="contact-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div class="contact-card-info">
+                  <span class="contact-card-label">Location</span>
+                  <span class="contact-card-value">New York, USA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================
+         HOME PAGE
+         ============================== -->
+      <section id="page-home" class="page">
+
+        <div class="home-header">
+          <button class="menu-btn" id="menu-toggle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="logo">Teza</div>
+          <button class="location-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </button>
+        </div>
+
+        <!-- Promo Banner -->
+        <div class="promo-banner">
+          <div class="promo-sparkle promo-sparkle-1">✦</div>
+          <div class="promo-sparkle promo-sparkle-2">✦</div>
+          <div class="promo-sparkle promo-sparkle-3">•</div>
+          <div class="promo-content">
+            <div class="promo-text">
+              <div class="promo-badge">LIMITED OFFER</div>
+              <div class="promo-discount">50<span>%</span> <em>OFF</em></div>
+              <div class="promo-desc">
+                Enjoy amazing meals from your favorite restaurants at half price
+              </div>
+              <button class="promo-cta" onclick="document.getElementById('food-grid').scrollIntoView({behavior:'smooth'})">
+                Order Now →
+              </button>
+            </div>
+          </div>
+          <img
+            class="promo-image"
+            src="images/alfredo_pizza.png"
+            alt="Promo Pizza"
+          />
+        </div>
+
+        <!-- Category Filters -->
+        <div class="categories" id="category-filters">
+          <button class="category-chip active" data-category="all">All</button>
+          <button class="category-chip" data-category="burgers">Burgers</button>
+          <button class="category-chip" data-category="pizza">Pizza</button>
+          <button class="category-chip" data-category="hot dogs">
+            Hot dogs
+          </button>
+        </div>
+
+        <!-- Food Grid -->
+        <h2 class="food-section-title">Food</h2>
+        <div class="food-grid" id="food-grid">
+          <!-- Populated by JavaScript -->
+        </div>
+      </section>
+
+      <!-- ==============================
+         PRODUCT DETAIL PAGE
+         ============================== -->
+      <section id="page-detail" class="page">
+        <div class="detail-hero">
+          <div class="detail-nav">
+            <button class="btn-back" onclick="navigateTo('home')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button class="btn-more">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+            </button>
+          </div>
+          <img class="detail-image" id="detail-image" src="" alt="Food item" />
+        </div>
+
+        <div class="detail-body">
+          <div class="detail-title-row">
+            <h1 class="detail-title" id="detail-name"></h1>
+            <button
+              class="detail-fav-btn"
+              id="detail-fav-btn"
+              onclick="toggleDetailFav()"
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+          </div>
+
+          <div class="detail-price" id="detail-price"></div>
+
+          <h3 class="detail-section-title">Ingredients:</h3>
+          <p class="detail-ingredients" id="detail-ingredients"></p>
+
+          <div class="extras-section">
+            <h3 class="detail-section-title">Extras:</h3>
+            <div class="extra-item">
+              <div class="extra-icon">
+                <img src="cheese-sauce.png" alt="Cheese Sauce" width="32" height="32" style="border-radius: 8px;">
+              </div>
+              <div class="extra-info">
+                <div class="extra-name">Cheese Sauce</div>
+                <div class="extra-weight">20.00g</div>
+              </div>
+              <div class="extra-price">15g</div>
+              <button class="extra-add">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-bottom">
+          <div class="qty-selector">
+            <button class="qty-btn minus" onclick="changeDetailQty(-1)">
+              −
+            </button>
+            <span class="qty-value" id="detail-qty">1</span>
+            <button class="qty-btn plus" onclick="changeDetailQty(1)">+</button>
+          </div>
+          <button class="btn-add-to-cart" onclick="addToCartFromDetail()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 6px; margin-top: -2px;"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            Add to cart
+          </button>
+        </div>
+      </section>
+
+      <!-- ==============================
+         FAVORITES PAGE
+         ============================== -->
+      <section id="page-favorites" class="page">
+
+        <div class="page-header">
+          <h1>Favorites</h1>
+          <button
+            class="header-action"
+            onclick="clearFavorites()"
+            title="Clear all favorites"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          </button>
+        </div>
+        <div class="fav-list" id="fav-list">
+          <!-- Populated by JavaScript -->
+        </div>
+      </section>
+
+      <!-- ==============================
+         CART PAGE
+         ============================== -->
+      <section id="page-cart" class="page">
+
+        <div class="page-header">
+          <h1>Cart</h1>
+          <button
+            class="header-action"
+            onclick="clearCart()"
+            title="Clear cart"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          </button>
+        </div>
+        <div class="cart-list" id="cart-list">
+          <!-- Populated by JavaScript -->
+        </div>
+        <button
+          class="btn-order"
+          id="btn-order"
+          onclick="navigateTo('payment')"
+          style="display: none"
+        >
+          Price Order For 0 $
+        </button>
+      </section>
+
+      <!-- ==============================
+         PAYMENT / CHECKOUT PAGE
+         ============================== -->
+      <section id="page-payment" class="page">
+
+        <div class="page-header">
+          <h1>Place Order / Checkout</h1>
+        </div>
+
+        <div class="checkout-section">
+          <div class="checkout-row">
+            <div class="checkout-label">
+              <span class="checkout-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              Delivery Address
+            </div>
+            <span class="chevron">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </span>
+          </div>
+
+          <h3>Payment</h3>
+          <div class="checkout-row">
+            <div class="checkout-label">
+              <span class="checkout-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+              </span>
+              On Delivery
+            </div>
+            <span class="chevron">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </span>
+          </div>
+
+          <h3>Total Amount</h3>
+          <div class="summary-row">
+            <span class="label">Order Amount</span>
+            <span class="value" id="checkout-amount">0</span>
+          </div>
+          <div class="summary-row">
+            <span class="label">Delivery</span>
+            <span class="value">Free</span>
+          </div>
+          <div class="summary-row total">
+            <span class="label">Amount to Pay</span>
+            <span class="value" id="checkout-total">0</span>
+          </div>
+        </div>
+
+        <button class="btn-payment" onclick="placeOrder()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 6px; margin-top: -2px;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Make Payment
+        </button>
+      </section>
+
+      <!-- ==============================
+         ORDER CONFIRMATION PAGE
+         ============================== -->
+      <section id="page-order" class="page">
+        <div class="order-success-icon">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h2 class="order-success-title">Order Placed!</h2>
+        <p class="order-success-text">
+          Your order has been placed successfully. We'll notify you when it's on
+          the way. Thank you for choosing Teza!
+        </p>
+        <button class="btn-back-home" onclick="navigateTo('home')">
+          Back to Home
+        </button>
+      </section>
+
+      <!-- ==============================
+         PROFILE PAGE
+         ============================== -->
+      <section id="page-profile" class="page">
+
+        <div class="page-header">
+          <h1>Profile</h1>
+        </div>
+
+        <div class="profile-header">
+          <div class="profile-avatar">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </div>
+          <div class="auth-buttons-row">
+            <button class="btn-register" onclick="navigateTo('signup')">
+              Register / Sign up
+            </button>
+            <button class="btn-login-outline" onclick="navigateTo('signin')">
+              Log in
+            </button>
+          </div>
+        </div>
+
+        <div class="profile-menu">
+          <div class="profile-menu-item">
+            <span class="menu-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span>
+            Order list / Order history
+          </div>
+          <div class="profile-menu-item">
+            <span class="menu-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>
+            Discounts and bonuses
+          </div>
+          <div class="profile-menu-item">
+            <span class="menu-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            My addresses
+          </div>
+          <div class="profile-menu-item">
+            <span class="menu-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span>
+            My cards
+          </div>
+          <div class="profile-menu-item">
+            <span class="menu-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+            Settings
+          </div>
+        </div>
+
+        <div class="auth-footer-modern" style="padding: 0 20px;">
+          <h4>Contact Us</h4>
+          <div class="contact-cards">
+            <div class="contact-card">
+              <div class="contact-card-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div class="contact-card-info">
+                <span class="contact-card-label">Phone</span>
+                <span class="contact-card-value">+000-000-000</span>
+              </div>
+            </div>
+            <div class="contact-card">
+              <div class="contact-card-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="contact-card-info">
+                <span class="contact-card-label">Location</span>
+                <span class="contact-card-value">New York, USA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="profile-copyright">© 2026 Teza</div>
+      </section>
+
+      <!-- ==============================
+         BOTTOM NAVIGATION BAR
+         ============================== -->
+      <nav class="bottom-nav hidden" id="bottom-nav">
+        <button
+          class="nav-item active"
+          data-page="home"
+          onclick="navigateTo('home')"
+        >
+          <span class="nav-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.182V22h7v-7h4v7h7V10.182L12 2 3 10.182z"/></svg></span>
+
+        </button>
+        <button class="nav-item" data-page="cart" onclick="navigateTo('cart')">
+          <span class="nav-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span>
+
+          <span class="nav-badge" id="cart-badge">0</span>
+        </button>
+        <button
+          class="nav-item"
+          data-page="favorites"
+          onclick="navigateTo('favorites')"
+        >
+          <span class="nav-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+
+          <span class="nav-badge" id="fav-badge">0</span>
+        </button>
+        <button
+          class="nav-item"
+          data-page="profile"
+          onclick="navigateTo('profile')"
+        >
+          <span class="nav-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+
+        </button>
+      </nav>
+
+      <!-- Toast Notification -->
+      <div class="toast" id="toast"></div>
+    </div>
+
+    <script src="app.js?v=3"></script>
+  </body>
+</html>

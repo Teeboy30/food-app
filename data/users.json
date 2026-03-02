@@ -1,0 +1,11 @@
+[
+  {
+    "id": "16afae7b-e649-4212-817f-3106da6e9fdb",
+    "name": "Test User",
+    "phone": "+1234567890",
+    "otp": "566690",
+    "otpExpiry": 1772404378214,
+    "favorites": [],
+    "createdAt": "2026-03-01T22:26:45.333Z"
+  }
+]
