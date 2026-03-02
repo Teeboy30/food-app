@@ -688,18 +688,18 @@ function updateProfileUI() {
 
   // Find or create logged-in content area
   let loggedInArea = document.getElementById("profile-logged-in");
-  let loggedOutArea = document.getElementById("profile-logged-out");
+  const authButtons = profilePage.querySelector(".auth-buttons-row");
 
   if (!loggedInArea) {
     // First time — set up the profile page
-    const menuList = profilePage.querySelector(".profile-menu-list");
+    const menuList = profilePage.querySelector(".profile-menu");
     if (menuList) {
       // Add logout button and user info before menu
       const userInfo = document.createElement("div");
       userInfo.id = "profile-logged-in";
       userInfo.style.cssText = "padding: 0 20px; margin-bottom: 16px; display: none;";
       userInfo.innerHTML = `
-        <div style="background: var(--bg); border-radius: var(--radius-lg); padding: 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+        <div style="background: var(--bg); border-radius: var(--radius-lg); padding: 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 12px; border: 1px solid var(--border);">
           <div style="width: 48px; height: 48px; border-radius: 50%; background: rgba(139,0,0,0.08); display: flex; align-items: center; justify-content: center;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           </div>
@@ -708,7 +708,7 @@ function updateProfileUI() {
             <div id="profile-user-phone" style="color: var(--text-secondary); font-size: 0.85rem;"></div>
           </div>
         </div>
-        <button onclick="handleLogout()" style="width: 100%; padding: 12px; background: var(--primary); color: #fff; border: none; border-radius: var(--radius-lg); font-weight: 600; font-size: 0.95rem; cursor: pointer;">
+        <button onclick="handleLogout()" style="width: 100%; padding: 12px; background: var(--primary); color: #fff; border: none; border-radius: var(--radius-lg); font-weight: 600; font-size: 0.95rem; cursor: pointer; margin-bottom: 16px;">
           Log Out
         </button>
       `;
@@ -725,15 +725,13 @@ function updateProfileUI() {
     if (phoneEl) phoneEl.textContent = user.phone;
     if (loggedInArea) loggedInArea.style.display = "block";
 
-    // Hide login button
-    const loginBtn = profilePage.querySelector(".btn-login-profile");
-    if (loginBtn) loginBtn.style.display = "none";
+    // Hide login buttons
+    if (authButtons) authButtons.style.display = "none";
   } else {
     if (loggedInArea) loggedInArea.style.display = "none";
 
-    // Show login button
-    const loginBtn = profilePage.querySelector(".btn-login-profile");
-    if (loginBtn) loginBtn.style.display = "block";
+    // Show login buttons
+    if (authButtons) authButtons.style.display = "flex";
   }
 }
 
