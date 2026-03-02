@@ -612,6 +612,36 @@ async function handleResendOTP() {
   }
 }
 
+async function handleSocialLogin(provider) {
+  showToast(`Conneting to ${provider}...`);
+  
+  try {
+    // Simulate a brief delay for the social popup
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    
+    const data = await apiFetch('/auth/social-login', {
+      method: 'POST',
+      body: JSON.stringify({ 
+        name: `${provider} User`, 
+        provider 
+      }),
+    });
+
+    setToken(data.token);
+    setUser(data.user);
+
+    await syncLocalDataToServer();
+    await loadUserData();
+
+    showToast(`Logged in with ${provider}! 👋`);
+    navigateTo("home");
+    updateProfileUI();
+    renderFoodGrid();
+  } catch (err) {
+    showToast(`Failed to login with ${provider}`);
+  }
+}
+
 // Sync local state to server after login
 async function syncLocalDataToServer() {
   try {

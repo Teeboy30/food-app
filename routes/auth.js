@@ -119,6 +119,42 @@ router.post('/verify-otp', (req, res) => {
   });
 });
 
+// POST /api/auth/social-login — Simulated social login
+router.post('/social-login', (req, res) => {
+  const { name, provider } = req.body;
+
+  if (!name || !provider) {
+    return res.status(400).json({ error: 'Name and provider are required' });
+  }
+
+  // Find or create user by name (simulated for prototype)
+  let user = db.findOne('users', (u) => u.name === name);
+  
+  if (!user) {
+    user = {
+      id: uuidv4(),
+      name,
+      phone: `${provider.toLowerCase()}_user`,
+      favorites: [],
+      createdAt: new Date().toISOString(),
+    };
+    db.insertOne('users', user);
+  }
+
+  // Generate JWT
+  const token = jwt.sign(
+    { id: user.id, name: user.name, phone: user.phone },
+    JWT_SECRET,
+    { expiresIn: '7d' }
+  );
+
+  res.json({
+    message: `Logged in with ${provider}`,
+    token,
+    user: { id: user.id, name: user.name, phone: user.phone },
+  });
+});
+
 // GET /api/auth/me — Get current user profile
 router.get('/me', authMiddleware, (req, res) => {
   const user = db.findOne('users', (u) => u.id === req.user.id);
