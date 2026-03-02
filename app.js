@@ -613,7 +613,8 @@ async function handleResendOTP() {
 }
 
 async function handleSocialLogin(provider) {
-  showToast(`Conneting to ${provider}...`);
+  showToast(`Connecting to ${provider}...`);
+  console.log(`[SocialAuth] Starting login for ${provider}`);
   
   try {
     // Simulate a brief delay for the social popup
@@ -627,17 +628,21 @@ async function handleSocialLogin(provider) {
       }),
     });
 
+    console.log(`[SocialAuth] Received data:`, data);
+
     setToken(data.token);
     setUser(data.user);
 
     await syncLocalDataToServer();
     await loadUserData();
 
+    console.log(`[SocialAuth] Login successful, redirecting...`);
     showToast(`Logged in with ${provider}! 👋`);
     navigateTo("home");
     updateProfileUI();
     renderFoodGrid();
   } catch (err) {
+    console.error(`[SocialAuth] Login failed:`, err);
     showToast(`Failed to login with ${provider}`);
   }
 }
